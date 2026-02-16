@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Events in Albania</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <div>
+        <h1>Events in Albania</h1>
+        <p class="muted">Tirana • Durrës • Vlorë • Shkodër • Korçë</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <input id="searchInput" class="input" type="search" placeholder="Search events, venues, cities…" />
+      <button id="openCreateBtn" class="btn primary">+ Create event</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero card">
+      <div class="hero-left">
+        <div class="crumbs muted">Home <span class="sep">›</span> Albania <span class="sep">›</span> Events</div>
+        <h2 class="hero-title">Find events across Albania</h2>
+        <p class="muted hero-sub">
+          Browse this week, upcoming, and past events. Add your own events anytime.
+        </p>
+
+        <div class="hero-bar">
+          <select id="cityFilterTop" class="input">
+            <option value="">All cities</option>
+          </select>
+
+          <select id="categoryFilterTop" class="input">
+            <option value="">All categories</option>
+          </select>
+
+          <select id="sortSelect" class="input">
+            <option value="dateAsc">Sort: Date (soonest)</option>
+            <option value="dateDesc">Sort: Date (latest)</option>
+            <option value="nameAsc">Sort: Name (A–Z)</option>
+          </select>
+
+          <button id="clearBtn" class="btn">Clear</button>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="mini-stats" id="stats"></div>
+      </div>
+    </section>
+
+    <section class="layout">
+      <aside class="filters card">
+        <div class="filters-head">
+          <h3>Filters</h3>
+          <span class="muted" id="resultCount"></span>
+        </div>
+
+        <label class="field">
+          City
+          <select id="cityFilter" class="input">
+            <option value="">All cities</option>
+          </select>
+        </label>
+
+        <label class="field">
+          Category
+          <select id="categoryFilter" class="input">
+            <option value="">All categories</option>
+          </select>
+        </label>
+
+        <label class="field">
+          Date
+          <select id="dateRange" class="input">
+            <option value="all">All</option>
+            <option value="week">This week</option>
+            <option value="upcoming">Upcoming</option>
+            <option value="past">Past</option>
+          </select>
+        </label>
+
+        <div class="divider"></div>
+
+        <div class="tabs" role="tablist" aria-label="Sections">
+          <button class="tab active" data-tab="all" role="tab" aria-selected="true">All</button>
+          <button class="tab" data-tab="week" role="tab">This week</button>
+          <button class="tab" data-tab="upcoming" role="tab">Upcoming</button>
+          <button class="tab" data-tab="past" role="tab">Past</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="muted small">
+          Click an event card for details.<br />
+          Created events are saved in this browser.
+        </div>
+      </aside>
+
+      <section class="content">
+        <section class="section">
+          <div class="section-head">
+            <h2>This week</h2>
+            <span class="muted" id="countWeek"></span>
+          </div>
+          <div id="gridWeek" class="events-grid"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>Upcoming</h2>
+            <span class="muted" id="countUpcoming"></span>
+          </div>
+          <div id="gridUpcoming" class="events-grid"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>Past</h2>
+            <span class="muted" id="countPast"></span>
+          </div>
+          <div id="gridPast" class="events-grid"></div>
+        </section>
+
+        <div id="emptyState" class="empty" hidden>
+          <h3>No events found</h3>
+          <p class="muted">No items match the current view.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="detailsModal" class="modal">
+    <div class="modal-header">
+      <h3 id="detailsTitle">Event</h3>
+      <button class="icon-btn" id="closeDetailsBtn" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body" id="detailsBody"></div>
+    <div class="modal-footer">
+      <button class="btn danger" id="deleteBtn">Delete</button>
+      <button class="btn primary" id="closeDetailsBtn2">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="createModal" class="modal">
+    <div class="modal-header">
+      <h3>Create event</h3>
+      <button class="icon-btn" id="closeCreateBtn" aria-label="Close">✕</button>
+    </div>
+
+    <form id="createForm" class="modal-body form">
+      <label>
+        Name
+        <input class="input" name="name" required placeholder="e.g., Jazz Night Tirana" />
+      </label>
+
+      <div class="row">
+        <label>
+          Date
+          <input class="input" name="date" type="date" required />
+        </label>
+        <label>
+          Time
+          <input class="input" name="time" type="time" required />
+        </label>
+      </div>
+
+      <div class="row">
+        <label>
+          Category
+          <input class="input" name="category" required placeholder="e.g., Concert" />
+        </label>
+        <label>
+          City
+          <input class="input" name="city" required placeholder="e.g., Tirana" />
+        </label>
+      </div>
+
+      <label>
+        Venue
+        <input class="input" name="venue" required placeholder="e.g., Skanderbeg Square" />
+      </label>
+
+      <label>
+        Description
+        <textarea class="input" name="description" rows="4" required placeholder="Short description"></textarea>
+      </label>
+
+      <label>
+        Image URL (optional)
+        <input class="input" name="imageUrl" placeholder="https://…" />
+      </label>
+
+      <div class="modal-footer">
+        <button class="btn" type="button" id="cancelCreateBtn">Cancel</button>
+        <button class="btn primary" type="submit">Create</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
